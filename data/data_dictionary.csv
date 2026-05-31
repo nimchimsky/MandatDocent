@@ -1,0 +1,30 @@
+table,field,type,required,description
+users,id,uuid,yes,Primary key
+users,email,text,yes,"Verified Google email, unique"
+users,professional_profile,enum,after onboarding,Professional profile used for strata
+users,primary_centre_id,uuid,after onboarding,Selected official centre
+centres,source_id,text,yes,Original id from official dataset
+centres,source_code,text,yes,Official centre code
+centres,ownership,enum,yes,public/concertat/privat/unknown
+problems,distribution_evidence_level,enum,no,Cached L1-L4 level computed only from confirmations
+problems,evidence_level,enum,no,Cached display level; L1-L4 or L5_documented when evidence is verified
+problem_confirmations,user_id,uuid,yes,One per user/problem
+problem_confirmations,centre_id,uuid,yes,Snapshot centre for prevalence
+proposals,competent_authority,enum,readiness,Who can grant the demand
+proposals,ballot_eligibility_status,enum,yes,Eligibility status
+proposal_demand_tiers,tier_type,enum,yes,full or minimum_viable
+proposal_costs,cost_model_type,enum,yes,Costing model
+proposal_costs,uncertainty_level,enum,yes,low/medium/high
+proposal_challenges,challenge_type,enum,yes,Typed red-team challenge
+votes,voting_round_id,uuid,yes,Voting round
+votes,user_id,uuid,yes,One submitted vote per round
+vote_allocations,points,integer,yes,0-40 points per proposal
+cost_assumptions,locked,boolean,yes,Authors cannot override locked values
+methodology_versions,content_hash,text,yes,Hash for locked methodology
+phase_events,process_cycle_id,uuid,yes,Process cycle affected by the phase event
+phase_events,phase,enum,yes,Phase affected by the event
+phase_events,from_status,enum,no,Previous phase status
+phase_events,to_status,enum,yes,New phase status
+phase_events,event_type,text,yes,opened/closed/completed/reopened
+phase_events,actor_id,uuid,yes,Admin user who changed the phase
+mandate_demand_responses,status,enum,yes,Government response tracking state

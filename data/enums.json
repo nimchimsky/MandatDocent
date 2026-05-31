@@ -1,0 +1,274 @@
+{
+  "_comment": "Font canònica d'enums del projecte Mandat Docent. Els valors interns són en anglès (identificadors); les etiquetes visibles són en català. Aquest fitxer ha de coincidir amb el model de dades (docs/08) i amb els algoritmes (docs/10).",
+  "phase": [
+    "problems",
+    "proposals",
+    "deliberation",
+    "consolidation",
+    "budget_vote",
+    "final_report",
+    "tracking"
+  ],
+  "phaseStatus": [
+    "closed",
+    "open",
+    "completed"
+  ],
+  "role": [
+    "participant",
+    "synthesiser",
+    "admin",
+    "superadmin"
+  ],
+  "roleScopeType": [
+    "global",
+    "servei",
+    "comarca"
+  ],
+  "processScopeType": [
+    "catalunya",
+    "servei",
+    "comarca"
+  ],
+  "professionalProfile": [
+    "primary_teacher",
+    "secondary_teacher",
+    "fp_teacher",
+    "special_regime_teacher",
+    "adult_education_teacher",
+    "orientation_professional",
+    "social_educator",
+    "tis",
+    "tei",
+    "vetllador",
+    "support_staff",
+    "administration_services",
+    "other_education_staff"
+  ],
+  "professionalProfileLabelsCa": {
+    "primary_teacher": "docent primària",
+    "secondary_teacher": "docent secundària",
+    "fp_teacher": "docent FP",
+    "special_regime_teacher": "docent ensenyaments de règim especial",
+    "adult_education_teacher": "docent adults",
+    "orientation_professional": "professional d'orientació",
+    "social_educator": "educador/a social",
+    "tis": "TIS",
+    "tei": "TEI",
+    "vetllador": "vetllador/a",
+    "support_staff": "PAE / personal de suport",
+    "administration_services": "personal d'administració i serveis",
+    "other_education_staff": "altre personal educatiu"
+  },
+  "profileGroup": [
+    "docent",
+    "orientation",
+    "educational_support",
+    "social_education",
+    "administration_services",
+    "other"
+  ],
+  "stageStratum": [
+    "primary",
+    "secondary",
+    "fp",
+    "special_regime",
+    "adults",
+    "support_or_other"
+  ],
+  "stageScope": [
+    "primary",
+    "secondary",
+    "both"
+  ],
+  "territorialScope": [
+    "centre",
+    "comarca",
+    "servei",
+    "catalunya"
+  ],
+  "implementationLevel": [
+    "centre",
+    "municipality",
+    "servei",
+    "departament",
+    "parlament",
+    "estat",
+    "other"
+  ],
+  "timeframe": [
+    "immediate",
+    "one_term",
+    "one_school_year",
+    "two_school_years",
+    "four_school_years",
+    "structural"
+  ],
+  "proposalCategories": [
+    "Ràtios i organització de grups",
+    "Inclusió, NESE i atenció a la diversitat",
+    "Personal de suport i perfils professionals",
+    "Convivència, salut mental i benestar",
+    "Infraestructures, espais i manteniment",
+    "Confort climàtic i condicions ambientals",
+    "Materials, equipaments i digitalització útil",
+    "Burocràcia, gestió i temps docent",
+    "Currículum, avaluació i organització pedagògica",
+    "Substitucions, plantilles i estabilitat dels equips",
+    "Formació, coordinació i suport professional",
+    "Equitat territorial i condicions d'accés"
+  ],
+  "challengeType": [
+    "cost_underestimated",
+    "wrong_authority",
+    "worsens_equity",
+    "creates_bureaucracy",
+    "too_vague_to_negotiate",
+    "cheaper_version_exists",
+    "unintended_consequence",
+    "legally_difficult",
+    "department_counterargument"
+  ],
+  "challengeStatus": [
+    "visible",
+    "hidden",
+    "resolved"
+  ],
+  "costModelType": [
+    "zero_or_regulatory_cost",
+    "fixed_total_cost",
+    "per_centre",
+    "per_student",
+    "per_group",
+    "per_professional_fte",
+    "per_hour",
+    "per_square_meter",
+    "per_unit_or_item",
+    "mixed_model"
+  ],
+  "uncertaintyLevel": [
+    "low",
+    "medium",
+    "high"
+  ],
+  "calculationMode": [
+    "manual",
+    "calculated"
+  ],
+  "demandTierType": [
+    "full",
+    "minimum_viable"
+  ],
+  "oneOffOrRecurring": [
+    "one_off",
+    "recurring",
+    "both"
+  ],
+  "competentAuthority": [
+    "centre",
+    "departament",
+    "parlament",
+    "estat",
+    "altre"
+  ],
+  "evidenceLevel": [
+    "L1_reported",
+    "L2_confirmed_centre",
+    "L3_territorial_pattern",
+    "L4_systemic",
+    "L5_documented"
+  ],
+  "consensusTier": [
+    "broad_consensus",
+    "broad_but_biased",
+    "factional",
+    "insufficient_data"
+  ],
+  "consensusDimension": [
+    "stage",
+    "territory",
+    "profile"
+  ],
+  "mandateStrength": [
+    "exploratory_signal",
+    "sectorial_mandate",
+    "territorial_mandate",
+    "broad_professional_mandate",
+    "system_priority"
+  ],
+  "lifecycleStatus": [
+    "draft",
+    "submitted",
+    "under_review",
+    "deliberation",
+    "consolidated",
+    "finalist",
+    "archived",
+    "merged"
+  ],
+  "readinessStatus": [
+    "incomplete",
+    "ready",
+    "blocked"
+  ],
+  "ballotEligibilityStatus": [
+    "eligible",
+    "incomplete",
+    "low_problem_prevalence",
+    "merged",
+    "admin_blocked",
+    "out_of_scope"
+  ],
+  "problemStatus": [
+    "active",
+    "hidden",
+    "archived"
+  ],
+  "mergeStatus": [
+    "proposed",
+    "approved",
+    "rejected"
+  ],
+  "votingRoundStatus": [
+    "draft",
+    "open",
+    "closed",
+    "published"
+  ],
+  "voteStatus": [
+    "draft",
+    "submitted"
+  ],
+  "ownership": [
+    "public",
+    "concertat",
+    "privat",
+    "unknown"
+  ],
+  "centreStage": [
+    "primary",
+    "secondary",
+    "fp",
+    "special_regime",
+    "adult_education",
+    "other"
+  ],
+  "importType": [
+    "centres_fixture",
+    "centres_socrata"
+  ],
+  "importStatus": [
+    "pending",
+    "running",
+    "success",
+    "failed"
+  ],
+  "governmentResponseStatus": [
+    "accepted",
+    "partially_accepted",
+    "rejected_with_reason",
+    "no_response",
+    "implemented_with_evidence",
+    "broken_promise"
+  ]
+}

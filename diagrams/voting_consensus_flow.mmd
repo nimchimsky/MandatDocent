@@ -1,0 +1,15 @@
+flowchart TD
+  B[Ballot submitted] --> S[Save voter stratum snapshot]
+  S --> A[Aggregate allocations]
+  A --> I[Intensity: total points]
+  A --> R[Reach: voters >0 / active voters]
+  A --> D[Stratum reach by stage territory profile]
+  D --> E[Evenness ratio min/max]
+  E --> T[Consensus tier]
+  I --> M[Mandate strength]
+  R --> M
+  T --> M
+  C[Coverage / representativeness] --> M
+  P[Problem evidence level] --> M
+  K[Cost transparency] --> M
+  M --> REP[Final report claim level]

@@ -1,0 +1,9 @@
+stateDiagram-v2
+  [*] --> Problemes
+  Problemes --> Propostes: admin opens proposals
+  Propostes --> Deliberacio: admin opens deliberation
+  Deliberacio --> Consolidacio: admin opens consolidation
+  Consolidacio --> VotPressupostari: finalists locked
+  VotPressupostari --> InformeFinal: voting closed
+  InformeFinal --> Seguiment: report published
+  Seguiment --> [*]

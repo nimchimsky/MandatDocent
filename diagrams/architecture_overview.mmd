@@ -1,0 +1,14 @@
+flowchart LR
+  U[Participants] --> PUB[Public + Participant UI<br/>Next.js App Router]
+  A[Admins] --> ADM[Admin UI]
+  PUB --> SA[Server Actions]
+  ADM --> SA
+  SA --> AUTH[Auth.js / Google OAuth]
+  SA --> PERM[Permissions]
+  SA --> ZOD[Zod validation]
+  SA --> DOM[Domain modules<br/>costing consensus evidence]
+  DOM --> DB[(Neon PostgreSQL)]
+  SA --> DB
+  DB --> RES[Aggregated results]
+  RES --> REP[HTML final report]
+  DB --> TRACK[Government response tracker]

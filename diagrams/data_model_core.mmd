@@ -1,0 +1,23 @@
+erDiagram
+  USERS ||--o{ USER_ROLES : has
+  USERS ||--o{ PROBLEM_CONFIRMATIONS : confirms
+  USERS ||--o{ PROPOSALS : authors
+  USERS ||--o{ PHASE_EVENTS : changes_phase
+  CENTRES ||--o{ USERS : selected_by
+  EDUCATIONAL_SERVICES ||--o{ COMARQUES : contains
+  COMARQUES ||--o{ CENTRES : contains
+  PROCESS_CYCLES ||--o{ PHASES : has_current_state
+  PROCESS_CYCLES ||--o{ PHASE_EVENTS : has_history
+  PROCESS_CYCLES ||--o{ PROBLEMS : contains
+  PROCESS_CYCLES ||--o{ PROPOSALS : contains
+  PROCESS_CYCLES ||--o{ VOTING_ROUNDS : has
+  CENTRES ||--o{ PROBLEM_CONFIRMATIONS : confirms_from
+  PROBLEMS ||--o{ PROBLEM_CONFIRMATIONS : has
+  PROBLEMS ||--o{ PROPOSAL_PROBLEMS : linked
+  PROPOSALS ||--o{ PROPOSAL_PROBLEMS : addresses
+  PROPOSALS ||--o{ PROPOSAL_DEMAND_TIERS : has
+  PROPOSAL_DEMAND_TIERS ||--o| PROPOSAL_COSTS : costed_by
+  PROPOSALS ||--o{ PROPOSAL_CHALLENGES : challenged_by
+  VOTING_ROUNDS ||--o{ VOTES : has
+  VOTES ||--o{ VOTE_ALLOCATIONS : contains
+  PROPOSALS ||--o{ VOTE_ALLOCATIONS : receives

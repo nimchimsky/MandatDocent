@@ -1,0 +1,78 @@
+{
+  "note": "Dades fictícies/il·lustratives per seed local. No són resultats reals.",
+  "costAssumptions": [
+    {
+      "key": "teacher_fte_gross_annual",
+      "label_ca": "Cost brut anual docent FTE",
+      "value_eur": 55000,
+      "locked": true
+    },
+    {
+      "key": "support_professional_fte_gross_annual",
+      "label_ca": "Cost brut anual professional de suport FTE",
+      "value_eur": 42000,
+      "locked": true
+    },
+    {
+      "key": "social_educator_fte_gross_annual",
+      "label_ca": "Cost brut anual educador/a social FTE",
+      "value_eur": 48000,
+      "locked": true
+    },
+    {
+      "key": "classroom_climate_intervention",
+      "label_ca": "Intervenció climàtica per aula",
+      "value_eur": 12000,
+      "locked": true
+    },
+    {
+      "key": "training_hour",
+      "label_ca": "Hora de formació/coordinació",
+      "value_eur": 45,
+      "locked": true
+    }
+  ],
+  "problems": [
+    {
+      "title": "Manca de temps real per coordinació d’equips docents",
+      "category": "Burocràcia, gestió i temps docent",
+      "evidence_level": "L3_territorial_pattern"
+    },
+    {
+      "title": "Insuficiència de perfils de suport per atendre alumnat amb necessitats complexes",
+      "category": "Personal de suport i perfils professionals",
+      "evidence_level": "L4_systemic"
+    },
+    {
+      "title": "Aules amb excés de calor durant maig, juny i setembre",
+      "category": "Confort climàtic i condicions ambientals",
+      "evidence_level": "L3_territorial_pattern"
+    }
+  ],
+  "proposals": [
+    {
+      "title": "Dotació mínima de suport socioeducatiu als centres d’alta complexitat",
+      "full_demand": "Un/a professional de suport socioeducatiu a jornada completa a cada centre públic d’alta complexitat.",
+      "minimum_viable_demand": "Prioritzar centres d’alta complexitat amb més de 400 alumnes i incidències reiterades d’absentisme o convivència.",
+      "cost_model_type": "per_professional_fte",
+      "competent_authority": "departament",
+      "is_example": true
+    },
+    {
+      "title": "Termini màxim de resposta administrativa de 5 dies hàbils",
+      "full_demand": "Establir un termini vinculant de resposta administrativa per incidències crítiques de centre.",
+      "minimum_viable_demand": "Aplicar primer el termini a substitucions, riscos de seguretat i incidències de recursos essencials.",
+      "cost_model_type": "zero_or_regulatory_cost",
+      "competent_authority": "departament",
+      "is_example": true
+    },
+    {
+      "title": "Pla d’ombra i confort climàtic als patis prioritaris",
+      "full_demand": "Finançar intervencions d’ombra, ventilació i reducció de calor als centres amb pitjors condicions climàtiques.",
+      "minimum_viable_demand": "Començar pels centres sense ombra suficient i amb alumnat vulnerable en zones climàtiques de més risc.",
+      "cost_model_type": "per_square_meter",
+      "competent_authority": "departament",
+      "is_example": true
+    }
+  ]
+}
