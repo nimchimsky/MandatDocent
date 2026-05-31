@@ -1,75 +1,100 @@
-# Documentació completa del projecte — Mandat Docent
+# Mandat Docent
 
-**Data de generació:** 2026-05-30  
-**Prompt font:** `source/mandat-docent-prompt-v2.md`  
-**Hash SHA-256 del prompt font:** `6b9fe1f70fa3346b8c6509dca0b48f813599d01587586ce2e7158ae19343fe28`
+Aplicacio web per convertir problemes compartits del sistema educatiu en demandes costades, comparables, prioritzades i negociables. La UI publica i de treball esta en catala i evita marca sindical o de partit.
 
-Aquest paquet converteix el prompt original en una documentació de projecte completa i operativa. Està pensat perquè un equip de desenvolupament pugui entendre el producte, planificar-lo, implementar-lo, provar-lo, desplegar-lo i mantenir-lo sense haver de rellegir tota la conversa.
+## Architecture Summary
 
-> Nota de nomenclatura: el missatge de petició diu “Mandat d’ocell”, però el prompt adjunt defineix clarament l’aplicació com **Mandat Docent**. Aquesta documentació adopta **Mandat Docent** com a nom canònic del projecte.
+Mandat Docent is implemented as a production-oriented Next.js App Router application. The app is organized around the cycle defined in the documentation package: problems, proposals, deliberation, consolidation, budget voting, final report, and tracking. Public routes expose aggregated information only, while participant and admin routes model the operational work needed to move an issue from evidence to a negotiable mandate. The current implementation includes the complete route surface for the MVP, typed domain modules, validation schemas, Auth.js configuration, Drizzle schema, PostgreSQL migration SQL, voting triggers, tests, and a local example dataset clearly marked as illustrative.
 
-## Com llegir aquest paquet
+The domain layer is deliberately framework-light. Evidence, costing, readiness, consensus, profile grouping, and mandate-strength calculations live in pure TypeScript modules under `src/lib/domain`. This keeps the most sensitive rules easy to test and explain on the public methodology page. Problem evidence preserves two concepts: the distribution level L1-L4 calculated from confirmations and the display level L5 when documentary evidence is verified. Proposal readiness separates completeness from ballot eligibility, so a proposal can be well written but still blocked by insufficient linked problem prevalence. Consensus separates intensity, reach, and agreement across stage, territory, and profile strata.
 
-1. Comença per `docs/00_guia_de_coherencia_i_invariants.md` per veure les decisions canòniques i els invariants.
-2. Continua amb `docs/01_resum_executiu_i_visio.md`.
-3. Llegeix `docs/02_abast_mvp_i_millores_del_prompt.md`.
-4. Llegeix `docs/03_arquitectura_tecnica.md`, `docs/08_model_de_dades.md` i `docs/10_algoritmes_consens_evidencia.md` abans d’implementar.
-5. Fes servir `prompts/implementation_agent_prompt.md` com a prompt final per a un agent de codi.
-6. Fes servir `checklists/acceptance_checklist.md` per validar que l’MVP està complet.
+Persistence is shaped for Neon PostgreSQL through Drizzle. The schema in `src/lib/db/schema.ts` mirrors the core entities from the project docs: users, roles, centres, services, comarques, cycles, phases, problems, confirmations, proposals, proposal-problem links, demand tiers, costs, readiness, challenges, merges, voting rounds, ballot proposals, votes, vote allocations, final reports, tracking responses, logs, and imports. The hand-written initial migration in `db/migrations/0000_initial.sql` includes the critical database guards: vote allocations cannot exceed 100 points, submitted ballots must total exactly 100, and only eligible proposals can enter a ballot.
 
-## Estructura del paquet
+Auth is configured with Auth.js / NextAuth and Google OAuth in `src/lib/auth.ts`. Domain allow-listing is controlled by `ALLOWED_EMAIL_DOMAINS`. Database clients are lazily initialized in `src/lib/db/client.ts` so `next build` does not require runtime secrets. Server actions in `src/app/actions.ts` centralize the expected pattern: validate with Zod, return typed Catalan `ActionResult` responses, revalidate affected routes, and leave the persistence boundary ready for Drizzle transactions.
 
-```text
-docs/
-  00_guia_de_coherencia_i_invariants.md
-  01_resum_executiu_i_visio.md
-  02_abast_mvp_i_millores_del_prompt.md
-  03_arquitectura_tecnica.md
-  04_stack_i_decisions_tecnologiques.md
-  05_rols_permisos_i_identitat.md
-  06_fluxos_usuari_i_fases.md
-  07_arquitectura_informacio_i_rutes.md
-  08_model_de_dades.md
-  09_contractes_server_actions_i_api.md
-  10_algoritmes_consens_evidencia.md
-  11_costos_pressupost_i_tradeoffs.md
-  12_ux_ui_accessibilitat_i_disseny.md
-  13_panell_admin_i_operacions.md
-  14_informe_final_i_seguiment.md
-  15_importacio_centres_i_dades_obertes.md
-  16_privacitat_seguretat_i_etica.md
-  17_tests_qualitat_i_observabilitat.md
-  18_desplegament_neon_vercel_oauth.md
-  19_pla_desenvolupament_i_backlog.md
-  20_acceptance_criteria_detallats.md
-  21_decisions_assumpcions_i_riscos.md
-  22_glossari_i_taxonomia.md
-  23_estrategia_governanca_i_legitimitat.md
-diagrams/
-  architecture_overview.mmd
-  phase_flow.mmd
-  data_model_core.mmd
-  voting_consensus_flow.mmd
-data/
-  data_dictionary.csv
-  enums.json
-  seed_examples.json
-prompts/
-  implementation_agent_prompt.md
-  code_review_prompt.md
-  qa_agent_prompt.md
-checklists/
-  acceptance_checklist.md
-  production_checklist.md
-  privacy_review_checklist.md
-templates/
-  claustre_guide.md
-  proposal_template.md
-  problem_report_template.md
-source/
-  mandat-docent-prompt-v2.md
+The UI is intentionally restrained and operational: dense lists, tables, readiness panels, cost cards, consensus metrics, print-friendly report pages, and an admin panel. It avoids personal data in public views and includes privacy, cost, methodology, representativity, and follow-up surfaces. Tests with Vitest cover the core evidence, costing, and consensus algorithms.
+
+## Stack
+
+- Next.js `16.2.6` App Router
+- React `19.2.6`
+- TypeScript `5.9.3`
+- Tailwind CSS `4.3.0`
+- Drizzle ORM `0.45.2`
+- Neon serverless driver `1.1.0`
+- Auth.js / NextAuth `5.0.0-beta.31`
+- Zod `4.4.3`
+- Vitest `4.1.7`
+
+## Local Development
+
+```bash
+npm install
+npm run dev -- --port 3010
 ```
 
-## Resultat esperat
+Open `http://localhost:3010`.
 
-La documentació defineix una aplicació Next.js + Neon/PostgreSQL + Drizzle + Auth.js amb Google OAuth, pensada com una “màquina de mandat” i no com un simple web de votacions. El nucli és un procés escalonat: problemes confirmats per centres, propostes vinculades a problemes, cost transparent, reptes estructurats, consolidació, vot pressupostari simbòlic, resultats agregats, representativitat pública i informe final negociable.
+## Verification
+
+```bash
+npm test
+npm run lint
+npm run build
+```
+
+Current verification status:
+
+- `npm test`: 6 tests passing
+- `npm run lint`: passing
+- `npm run build`: passing
+- Browser check: `http://localhost:3010` loads, has content, no Next.js error overlay, and renders the expected navigation and key actions.
+
+## Environment
+
+Copy `.env.example` and fill in the runtime values:
+
+```bash
+cp .env.example .env.local
+```
+
+Required for production persistence/auth:
+
+- `DATABASE_URL`
+- `AUTH_SECRET`
+- `GOOGLE_CLIENT_ID`
+- `GOOGLE_CLIENT_SECRET`
+- `ALLOWED_EMAIL_DOMAINS`
+
+## Database
+
+Schema source:
+
+- `src/lib/db/schema.ts`
+
+Initial SQL migration with triggers:
+
+- `db/migrations/0000_initial.sql`
+
+Useful commands:
+
+```bash
+npm run db:generate
+npm run db:migrate
+npm run db:push
+npm run seed
+```
+
+## Documentation Package
+
+The original project documentation remains in:
+
+- `docs/`
+- `diagrams/`
+- `data/`
+- `prompts/`
+- `checklists/`
+- `templates/`
+- `source/`
+
+Start with `docs/00_guia_de_coherencia_i_invariants.md`, then use `checklists/acceptance_checklist.md` and `docs/20_acceptance_criteria_detallats.md` to plan further hardening.
